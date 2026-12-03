@@ -1,13 +1,14 @@
-const CACHE_NAME = "campus-lost-found-v1";
+const CACHE_NAME = "campus-lost-found-new-v1";
 
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
     "./style.css",
-    "./script.js"
+    "./script.js",
+    "./manifest.json"
 ];
 
-// Install service worker
+// Install
 self.addEventListener("install", function (event) {
     event.waitUntil(
         caches.open(CACHE_NAME).then(function (cache) {
@@ -18,14 +19,15 @@ self.addEventListener("install", function (event) {
     self.skipWaiting();
 });
 
-// Activate service worker
+// Activate
 self.addEventListener("activate", function (event) {
     event.waitUntil(
         caches.keys().then(function (cacheNames) {
             return Promise.all(
                 cacheNames
                     .filter(function (name) {
-                        return name !== CACHE_NAME;
+                        return name.startsWith("campus-lost-found-new-")
+                            && name !== CACHE_NAME;
                     })
                     .map(function (name) {
                         return caches.delete(name);
@@ -37,12 +39,11 @@ self.addEventListener("activate", function (event) {
     self.clients.claim();
 });
 
-// Fetch files
+// Fetch
 self.addEventListener("fetch", function (event) {
     const request = event.request;
     const url = new URL(request.url);
 
-    // Only handle same-origin GET requests
     if (
         request.method !== "GET" ||
         url.origin !== self.location.origin
