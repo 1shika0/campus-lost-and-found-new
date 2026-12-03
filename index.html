@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Lost & Found</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#245c43">
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen">
+    <h2>Campus Lost &amp; Found</h2>
+    <p>Checking your session...</p>
+  </div>
+
+  <!-- PUBLIC LANDING PAGE -->
+  <section id="landing-page" class="landing-page" hidden>
+    <nav class="landing-nav">
+      <div class="brand"><span class="brand-mark">C</span><span>Campus Lost &amp; Found</span></div>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline" id="landing-login">Login</button>
+        <button type="button" class="btn" id="landing-register">Register</button>
+      </div>
+    </nav>
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE HELP GOES A LONG WAY</p>
+        <h1>Lost something?<br><span>Let's find it together.</span></h1>
+        <p class="hero-description">A simple campus platform where students can report lost belongings, share found items and help reunite people with what matters to them.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-large" id="hero-get-started">Get Started</button>
+          <button type="button" class="btn btn-outline btn-large" id="hero-learn-more">How it works</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle"><span class="art-search">⌕</span><span class="art-card">FOUND<br><strong>YOUR KEYS</strong><small>Campus Lost &amp; Found</small></span><span class="art-spark">✦</span></div>
+      </div>
+    </div>
+    <div class="landing-info" id="how-it-works" hidden>
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2>One place. Two simple actions.</h2>
+      <div class="info-grid">
+        <article class="info-card"><span class="info-number">01</span><h3>Report an item</h3><p>Share the details of something you have lost or found on campus.</p></article>
+        <article class="info-card"><span class="info-number">02</span><h3>Explore reports</h3><p>Search reports and use filters to find matching belongings.</p></article>
+        <article class="info-card"><span class="info-number">03</span><h3>Reconnect</h3><p>Use the report details to help an item reach its rightful owner.</p></article>
+      </div>
+    </div>
+    <footer class="site-footer">Campus Lost &amp; Found | Made for our college community</footer>
+  </section>
+
+  <!-- AUTHENTICATION: existing form IDs and fields retained -->
+  <section id="auth-container" class="auth-shell" hidden>
+    <button type="button" class="back-home" id="back-to-home">← Back to home</button>
+    <div class="auth-card">
+      <div class="auth-brand"><span class="brand-mark">C</span><span>Campus Lost &amp; Found</span></div>
+      <div id="login-section">
+        <h2>Welcome Back!</h2>
+        <p class="auth-subtitle">Login to access Campus Lost &amp; Found.</p>
+        <form id="login-form">
+          <input type="email" id="login-email" placeholder="Email Address" required>
+          <input type="password" id="login-password" placeholder="Password" required>
+          <button type="submit" class="btn auth-submit">Login</button>
+        </form>
+        <p id="login-message" class="form-message" aria-live="polite"></p>
+        <button type="button" id="forgot-password" class="text-button">Forgot Password?</button>
+        <p class="auth-switch">New here? <button type="button" id="show-register" class="text-button">Create an Account</button></p>
+      </div>
+      <div id="register-section" hidden>
+        <h2>Create Your Account</h2>
+        <p class="auth-subtitle">Join your campus community.</p>
+        <form id="register-form">
+          <input type="text" id="register-name" placeholder="Full Name" required>
+          <input type="email" id="register-email" placeholder="Email Address" required>
+          <input type="password" id="register-password" placeholder="Create Password" required>
+          <input type="text" id="register-course" placeholder="Course (e.g. B.Tech, BCA, BBA)" required>
+          <input type="text" id="register-branch" placeholder="Branch" required>
+          <button type="submit" class="btn auth-submit">Register</button>
+        </form>
+        <p id="register-message" class="form-message" aria-live="polite"></p>
+        <p class="auth-switch">Already have an account? <button type="button" id="show-login" class="text-button">Login</button></p>
+      </div>
+    </div>
+    <footer class="site-footer">Campus Lost &amp; Found | Made for our college community</footer>
+  </section>
+
+  <!-- LOGGED-IN APPLICATION -->
+  <div id="app-shell" hidden>
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="brand"><span class="brand-mark">C</span><div><strong>Campus Lost &amp; Found</strong><small>Helping students reunite with their belongings.</small></div></div>
+        <div class="header-actions"><span id="welcome-user" class="welcome-user"></span><button type="button" id="logout-button" class="btn btn-light">Logout</button></div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- DASHBOARD VIEW -->
+      <section id="dashboard-view" class="app-view">
+        <div class="page-heading"><div><p class="eyebrow">YOUR CAMPUS SPACE</p><h1>Dashboard</h1><p class="muted">A quick overview of lost and found activity.</p></div><button type="button" id="view-reports-button" class="btn">View Reports <span aria-hidden="true">→</span></button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">▤</span><p>Total Reports</p><strong id="total-reports">0</strong></article>
+          <article class="stat-card"><span class="stat-icon">⌕</span><p>Lost Items</p><strong id="lost-reports">0</strong></article>
+          <article class="stat-card"><span class="stat-icon">✓</span><p>Found Items</p><strong id="found-reports">0</strong></article>
+          <article class="stat-card"><span class="stat-icon">♙</span><p>Returned Items</p><strong id="my-reports">0</strong></article>
+        </div>
+
+<button type="button" id="open-report-form" class="btn">
+  + Submit Report
+</button>
+        <section class="panel report-panel" id="reportSection" hidden>
+          <div class="section-heading"><div><p class="eyebrow">ADD A NEW ENTRY</p><h2>Report an Item</h2><p class="muted">Fill in the details so others can help.</p></div></div>
+          <form id="reportForm" class="report-form">
+            <div class="form-grid">
+              <div class="field"><label for="itemType">Report Type</label><select id="itemType" required><option value="">Select type</option><option value="Lost">Lost Item</option><option value="Found">Found Item</option></select></div>
+              <div class="field"><label for="itemName">Item Name</label><input type="text" id="itemName" placeholder="e.g. Black wallet" maxlength="100" required></div>
+              <div class="field"><label for="itemCategory">Category</label><select id="itemCategory" required><option value="">Select category</option><option value="Electronics">Electronics</option><option value="ID Card">ID Card</option><option value="Books">Books</option><option value="Bags">Bags</option><option value="Accessories">Accessories</option><option value="Other">Other</option></select></div>
+              <div class="field"><label for="itemLocation">Location</label><input type="text" id="itemLocation" placeholder="Where was it lost or found?" required></div>
+              <div class="field"><label for="itemDate">Date</label><input type="date" id="itemDate" required></div>
+              <div class="field"><label for="itemContact">Contact Information</label><input type="text" id="itemContact" placeholder="College email or contact details" required></div>
+              <div class="field field-full"><label for="itemDescription">Description</label><textarea id="itemDescription" placeholder="Describe the item..." maxlength="1000" required></textarea></div>
+            </div>
+            <div class="form-submit-row"><p id="formMessage" class="form-message" aria-live="polite"></p><button type="submit" class="btn">Submit Report</button></div>
+          </form>
+        </section>
+      </section>
+
+      <!-- REPORTS VIEW -->
+      <section id="reports-view" class="app-view" hidden>
+        <div class="page-heading"><div><p class="eyebrow">CAMPUS COMMUNITY</p><h1>All Reports</h1><p class="muted">Browse, search and filter lost and found items.</p></div><button type="button" id="back-dashboard-button" class="btn btn-outline">← Dashboard</button></div>
+        <section class="panel reports-panel">
+          <div class="search-filters">
+            <input type="text" id="searchInput" placeholder="Search by item name, description or location...">
+            <select id="typeFilter"><option value="All">All Types</option><option value="Lost">Lost Items</option><option value="Found">Found Items</option></select>
+            <select id="categoryFilter"><option value="All">All Categories</option><option value="Electronics">Electronics</option><option value="ID Card">ID Card</option><option value="Books">Books</option><option value="Bags">Bags</option><option value="Accessories">Accessories</option><option value="Other">Other</option></select>
+          </div>
+          <div id="itemsList" class="items-list" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">Campus Lost &amp; Found | Made for our college community</footer>
+  </div>
+
+  <!-- EDIT REPORT MODAL -->
+  <div id="edit-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <div class="modal-heading"><h2 id="edit-modal-title">Edit Report</h2><button type="button" id="close-edit-modal" class="icon-button" aria-label="Close">×</button></div>
+      <form id="edit-form" class="report-form">
+        <div class="form-grid">
+          <div class="field"><label for="edit-type">Report Type</label><select id="edit-type" required><option value="Lost">Lost Item</option><option value="Found">Found Item</option></select></div>
+          <div class="field"><label for="edit-name">Item Name</label><input id="edit-name" type="text" maxlength="100" required></div>
+          <div class="field"><label for="edit-category">Category</label><select id="edit-category" required><option>Electronics</option><option>ID Card</option><option>Books</option><option>Bags</option><option>Accessories</option><option>Other</option></select></div>
+          <div class="field"><label for="edit-location">Location</label><input id="edit-location" type="text" required></div>
+          <div class="field"><label for="edit-date">Date</label><input id="edit-date" type="date" required></div>
+          <div class="field"><label for="edit-contact">Contact Information</label><input id="edit-contact" type="text" required></div>
+          <div class="field field-full"><label for="edit-description">Description</label><textarea id="edit-description" maxlength="1000" required></textarea></div>
+        </div>
+        <p id="edit-message" class="form-message" aria-live="polite"></p>
+        <div class="modal-actions"><button type="button" id="cancel-edit" class="btn btn-outline">Cancel</button><button type="submit" class="btn">Save Changes</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-auth-compat.js"></script>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("service-worker.js").catch(function (error) {
+          console.log("Service Worker registration failed:", error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
